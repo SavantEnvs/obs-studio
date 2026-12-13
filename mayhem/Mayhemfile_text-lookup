@@ -1,0 +1,9 @@
+project: savantenvs/obs-studio
+target: text-lookup
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/text-lookup/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_text_lookup
+    libfuzzer: true
+    timeout: 10

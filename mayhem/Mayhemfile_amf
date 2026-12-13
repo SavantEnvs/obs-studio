@@ -1,0 +1,17 @@
+project: savantenvs/obs-studio
+target: amf
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/amf/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_amf
+    libfuzzer: true
+    # AMF3_Decode loops once per declared class member (up to 2^25) even after the buffer is
+    # exhausted, so some legal-length inputs take seconds and hundreds of MB; 10 s made
+    # Mayhem's -runs=5 sanity probe time out on the accumulated corpus (run #2).
+    timeout: 30
+    # Pinned from Mayhem's own auto-resolution on run #5, whose Regression Testing sanity probe
+    # ("failed to fuzz for 5 iterations") failed; auto-resolution named { cmd.env.MFUZZ_COMPAT_LEVEL: 1 } as the fix.
+    # Every accumulated corpus input replays locally in ~0.2 s, so it is not a timeout.
+    env:
+      MFUZZ_COMPAT_LEVEL: '1'

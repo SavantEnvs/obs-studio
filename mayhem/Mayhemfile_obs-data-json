@@ -1,0 +1,9 @@
+project: savantenvs/obs-studio
+target: obs-data-json
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/obs-data-json/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_obs_data_json
+    libfuzzer: true
+    timeout: 10
