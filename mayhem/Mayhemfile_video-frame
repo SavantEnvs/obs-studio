@@ -1,0 +1,9 @@
+project: savantenvs/obs-studio
+target: video-frame
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/video-frame/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_video_frame
+    libfuzzer: true
+    timeout: 10
