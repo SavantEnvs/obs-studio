@@ -1,0 +1,9 @@
+project: savantenvs/obs-studio
+target: rtmp-url
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/rtmp-url/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_rtmp_url
+    libfuzzer: true
+    timeout: 10

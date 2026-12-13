@@ -1,0 +1,10 @@
+#define X(a,b) ((a)+(b))
+#ifdef X
+float f = X(1.0, 2.0);
+#else
+int g;
+#endif
+#undef X
+#ifndef Y
+struct S { float4 pos : POSITION; };
+#endif

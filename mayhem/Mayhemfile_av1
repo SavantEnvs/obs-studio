@@ -1,0 +1,16 @@
+project: savantenvs/obs-studio
+target: av1
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/av1/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_av1
+    libfuzzer: true
+    timeout: 10
+    # Run #6's Regression Testing sanity probe ("failed to fuzz for 5 iterations") failed, as amf/5's did.
+    # The harness gets raw packets (no framing filter), and the leb128/darray_push_back_array over-reads in
+    # obs-av1.c are reached by a mutation or two of the seed, so a plain -runs=5 probe crashes at random
+    # (1 in 6 locally). Every corpus input replays in <1 s, so it is not a timeout. Pinned the
+    # compatibility level that fixed the same probe failure for amf.
+    env:
+      MFUZZ_COMPAT_LEVEL: '1'

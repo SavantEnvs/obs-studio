@@ -1,0 +1,9 @@
+project: savantenvs/obs-studio
+target: effect-parser
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/effect-parser/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_effect_parser
+    libfuzzer: true
+    timeout: 10

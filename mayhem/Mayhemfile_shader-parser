@@ -1,0 +1,9 @@
+project: savantenvs/obs-studio
+target: shader-parser
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/shader-parser/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_shader_parser
+    libfuzzer: true
+    timeout: 10

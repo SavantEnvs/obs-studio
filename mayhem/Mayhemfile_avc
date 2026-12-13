@@ -1,0 +1,9 @@
+project: savantenvs/obs-studio
+target: avc
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/avc/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_avc
+    libfuzzer: true
+    timeout: 10

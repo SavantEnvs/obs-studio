@@ -1,0 +1,9 @@
+project: savantenvs/obs-studio
+target: utf8
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/utf8/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_utf8
+    libfuzzer: true
+    timeout: 10
